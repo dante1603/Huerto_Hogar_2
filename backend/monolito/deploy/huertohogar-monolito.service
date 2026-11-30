@@ -1,0 +1,22 @@
+[Unit]
+Description=HuertoHogar monolito modular (experimental)
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=huerto-monolito
+Group=huerto-monolito
+WorkingDirectory=/opt/huertohogar-monolito
+EnvironmentFile=/etc/huertohogar-monolito/app.env
+ExecStart=/usr/bin/java -jar /opt/huertohogar-monolito/current/app.jar
+UnsetEnvironment=SPRING_APPLICATION_JSON SPRING_PROFILES_ACTIVE SPRING_PROFILES_INCLUDE SPRING_CONFIG_LOCATION SPRING_CONFIG_ADDITIONAL_LOCATION SPRING_CONFIG_IMPORT SPRING_DATASOURCE_URL SPRING_DATASOURCE_USERNAME SPRING_DATASOURCE_PASSWORD JDK_JAVA_OPTIONS _JAVA_OPTIONS MONOLITO_LAB_PASSWORD MONOLITO_LAB_RUN MONOLITO_BOOTSTRAP_CONFIRM MONOLITO_ADMIN_NAME MONOLITO_ADMIN_RUT MONOLITO_ADMIN_EMAIL MONOLITO_ADMIN_ADDRESS MONOLITO_ADMIN_PASSWORD
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target

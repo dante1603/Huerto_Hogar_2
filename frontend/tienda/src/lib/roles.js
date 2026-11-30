@@ -12,18 +12,18 @@ export function activeRole(session, now = Date.now()) {
 }
 
 export function homeForRole(role) {
-  if (role === ROLE_VENDEDOR) return '/consulta'
-  if (role === ROLE_ADMIN) return '/administracion'
+  if (role === ROLE_VENDEDOR || role === ROLE_ADMIN) return '/gestion'
   return '/'
 }
 
 export function canAccessRoute(role, path) {
   if (path === '/acceso') return true
   if (path === '/pedidos') return KNOWN_ROLES.has(role)
-  if (path === '/consulta') return role === ROLE_VENDEDOR || role === ROLE_ADMIN
-  if (path === '/administracion') return role === ROLE_ADMIN
-  if (['/', '/productos', '/carrito', '/nosotros'].includes(path)) {
-    return role !== ROLE_VENDEDOR
+  if (path === '/gestion' || path === '/consulta') return role === ROLE_VENDEDOR || role === ROLE_ADMIN
+  if (path === '/administracion' || path === '/administracion/usuarios') return role === ROLE_ADMIN
+  if (path === '/carrito') return role === null || role === ROLE_CLIENTE
+  if (['/', '/productos', '/nosotros'].includes(path)) {
+    return role === null || role === ROLE_CLIENTE || role === ROLE_ADMIN
   }
   return false
 }

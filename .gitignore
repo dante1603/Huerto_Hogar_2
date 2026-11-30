@@ -10,5 +10,11 @@
 .idea/
 *.log
 **/*.log
+**/*.json.tmp
+.active_microservices_pids.json
 **/__pycache__/
 *.py[cod]
+
+# Entornos de servicio AWS: nunca versionar copias configuradas
+*.env
+!*.env.example

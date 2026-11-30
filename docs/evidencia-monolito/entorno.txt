@@ -1,0 +1,20 @@
+openjdk version "21.0.13" 2026-10-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.13+9 (build 21.0.13+9-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13+9 (build 21.0.13+9-LTS, mixed mode, sharing)
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Java version: 21.0.13, vendor: Eclipse Adoptium
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.57", arch: "amd64", family: "unix"
+v22.23.5
+10.9.9
+Python 3.12.14
+Docker Compose version v2.40.3
+Linux 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+Docker Engine 29.9.2
+OpenSSL 3.5.7
+Chromium 156.0.8078.79
+Playwright Core 1.65.1
+Vite 7.3.8
+MySQL 8.4.13
+Imagen Docker mysql:8.4
+Digest sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00

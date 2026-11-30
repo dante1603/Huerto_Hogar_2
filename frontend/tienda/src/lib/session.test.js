@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { clearSession, readSession, saveSession } from './session.js'
+import { clearSession, readSession, saveSession, matchesIdentity, hasRefresh } from './session.js'
 
 function memoryStorage() {
   const values = new Map()
@@ -24,8 +24,8 @@ test('guarda sesión y recupera token/rol al recargar en la misma pestaña', () 
 
 test('descarta sesión expirada y elimina sus datos', () => {
   const storage = memoryStorage()
-  storage.setItem('galaxym-huerto-sesion-v1', JSON.stringify({
-    accessToken:'vencido', expiresAt:Date.now()-1000, rolUsuario:'ADMINISTRADOR',
+  storage.setItem('huertohogar-v4-sesion-v1', JSON.stringify({
+    accessToken:'vencido', idUsuario:7, expiresAt:Date.now()-1000, rolUsuario:'ADMINISTRADOR',
   }))
   assert.equal(readSession(storage), null)
   assert.equal(storage.snapshot().size, 0)
@@ -42,7 +42,7 @@ test('logout invalida sesión guardada', () => {
 
 test('storage corrupto no provoca sesión autenticada ni error sin recuperar', () => {
   const storage = memoryStorage()
-  storage.setItem('galaxym-huerto-sesion-v1', '{esto no es JSON}')
+  storage.setItem('huertohogar-v4-sesion-v1', '{esto no es JSON}')
   assert.equal(readSession(storage), null)
 })
 
@@ -50,7 +50,7 @@ test('storage corrupto no provoca sesión autenticada ni error sin recuperar', (
 test('conserva refresh de un solo uso durante recarga aunque el access JWT haya expirado', () => {
   const storage = memoryStorage()
   const refresh = 'A'.repeat(43)
-  storage.setItem('galaxym-huerto-sesion-v1', JSON.stringify({
+  storage.setItem('huertohogar-v4-sesion-v1', JSON.stringify({
     accessToken:'access-vencido', rolUsuario:'CLIENTE', idUsuario:7,
     expiresAt:Date.now()-2000, refreshToken:refresh, refreshExpiresAt:Date.now()+50000,
   }))
@@ -61,8 +61,8 @@ test('conserva refresh de un solo uso durante recarga aunque el access JWT haya 
 
 test('expira sesión cuando refresh y access también vencieron', () => {
   const storage = memoryStorage()
-  storage.setItem('galaxym-huerto-sesion-v1', JSON.stringify({
-    accessToken:'vencido', rolUsuario:'ADMINISTRADOR',
+  storage.setItem('huertohogar-v4-sesion-v1', JSON.stringify({
+    accessToken:'vencido', idUsuario:7, rolUsuario:'ADMINISTRADOR',
     expiresAt:Date.now()-2000, refreshToken:'Z'.repeat(43),
     refreshExpiresAt:Date.now()-1000,
   }))
@@ -79,4 +79,18 @@ test('saveSession guarda tokens de renovacion y sus expiraciones sin secreto de 
   assert.equal(issued.refreshToken,'_'.repeat(43))
   assert.ok(issued.refreshExpiresAt > issued.expiresAt)
   assert.equal(readSession(storage).refreshToken,issued.refreshToken)
+})
+
+test('rechaza identidad incompleta o rol desconocido sin guardar',()=>{
+ const storage=memoryStorage()
+ const valid={accessToken:'jwt',idUsuario:7,rolUsuario:'CLIENTE',expiresInSeconds:1800}
+ for(const patch of [{idUsuario:null},{rolUsuario:'FALSO'},{expiresInSeconds:NaN},{accessToken:''}])assert.throws(()=>saveSession({...valid,...patch},storage))
+ assert.equal(storage.snapshot().size,0)
+})
+test('revalidar perfil distingue otro usuario o rol y refresh vencido',()=>{
+ const s={idUsuario:7,rolUsuario:'CLIENTE',refreshToken:'x'.repeat(43),refreshExpiresAt:200}
+ assert.equal(matchesIdentity(s,{idUsuario:7,rolUsuario:'CLIENTE'}),true)
+ assert.equal(matchesIdentity(s,{idUsuario:8,rolUsuario:'CLIENTE'}),false)
+ assert.equal(matchesIdentity(s,{idUsuario:7,rolUsuario:'VENDEDOR'}),false)
+ assert.equal(hasRefresh(s,100),true);assert.equal(hasRefresh(s,200),false)
 })

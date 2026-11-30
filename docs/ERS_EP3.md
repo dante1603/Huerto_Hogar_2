@@ -1,85 +1,48 @@
-# ERS — HuertoHogar × Galaxym | Entrega grupal EP3 DSY1104
+# ERS — HuertoHogar EP3
+Versión de revisión académica, 28-11-2026. Arquitectura final monolítica autorizada por el propietario; PASS de laboratorio en 5304be0; AWS pendiente. El docente admite cinco módulos en una aplicación. Fuentes: [Forma A original](https://drive.google.com/file/d/1McH1k9AFlStwkY42rQfcTKwVsRFdor24/view), [rúbrica](https://drive.google.com/file/d/18kJBae2l4Ah65LWYEkW6U33tCqwFIUOw/view), [Anexo 1](https://drive.google.com/file/d/1U7bZVSOMwfoYaYly6IcSZ_BvYIgEn4lO/view). Caso indica validar con docente qué requisitos se realizan. Esta revisión adopta el núcleo EP3, sin ampliaciones no aprobadas.
 
-**Versión:** 0.9 (borrador técnicamente trazado, no aprobado por docente). **Fecha:** 14-11-2026. **Producto:** tienda académica React y dos microservicios Spring Boot.
+| RF | Requisito | Aceptación |
+|---|---|---|
+| 01 | Registro y autenticación | RUT válido, nombre, correo único, dirección, BCrypt; registro público CLIENTE |
+| 02 | Autorización | JWT firmado, roles, 401/403, dueño de recursos |
+| 03 | Sesión | Recarga misma pestaña, refresh rotativo, logout, caducidad |
+| 04 | Catálogo | Precio CLP, descripción, origen, stock, categoría, unidad; lectura y filtro |
+| 05 | Carrito | Agregar/quitar/editar cantidades, total y control de stock |
+| 06 | Gestión de productos | Administrador crea/lista/consulta/edita/elimina sin romper historial |
+| 07 | Gestión de usuarios | Administrador crea/lista/consulta/edita/roles/desactiva/reactiva; no auto-bloqueo |
+| 08 | Pedidos | Cliente envía dirección y cantidades; servidor obtiene precios, descuenta stock en transacción, idempotencia; lectura propia |
+| 09 | Órdenes | Vendedor/administrador lectura; vendedor no puede escribir ni usar carrito |
+| 10 | Boleta y detalle | Comprobante académico único, total y líneas verificables |
+| 11 | REST | Cinco dominios REST, DTOs, validación y Swagger único (24 operaciones) |
+| 12 | Datos | Un esquema MySQL con siete entidades, persistencia y consistencia tras reinicio |
+| 13 | Despliegue | EC2, RDS, TLS, Nginx y evidencia funcional |
 
-## 1. Propósito, propietario y alcance
+Fuera del núcleo EP3 salvo confirmación docente: edición de perfil propio con teléfono, requisitos adicionales de registro de EP1 (apellidos, fecha nacimiento, región/comuna), contacto/blog/video de entregas previas, fechas de entrega, notificaciones, seguimiento real, reseñas, fidelización, mapa y pagos. No presentarlos como implementados; revisar alcance acumulativo con docente. La prioridad es validar el núcleo completo, sin nuevas funciones. Las preferencias de apariencia (claro/oscuro/dispositivo, texto y movimiento) son mejoras de usabilidad existentes, no un indicador adicional de la rúbrica.
 
-Documento de especificación de requisitos para la **Evaluación Parcial 3 de Desarrollo Fullstack II**. Referencias:
-- Caso Forma A HuertoHogar: https://drive.google.com/file/d/1McH1k9AFlStwkY42rQfcTKwVsRFdor24/view
-- Rúbrica EP3: https://drive.google.com/file/d/18kJBae2l4Ah65LWYEkW6U33tCqwFIUOw/view
-- Anexo 1 EP3: https://drive.google.com/file/d/1U7bZVSOMwfoYaYly6IcSZ_BvYIgEn4lO/view
+Catálogo inicial (caso págs. 6, 8–10): FR001 Manzanas Fuji 1200/150 kg, FR002 Naranjas Valencia 1000/200 kg, FR003 Plátanos Cavendish 800/250 kg, VR001 Zanahorias Orgánicas 900/100 kg, VR002 Espinacas Frescas 700/80 bolsas 500 g, VR003 Pimientos Tricolores 1500/120 kg, PO001 Miel Orgánica 5000/50 frascos 500 g. PO003 Quinua Orgánica y PL001 Leche Entera enumerados sin precio/stock detallado; admin los incorpora con datos aprobados. Categorías: Frutas Frescas, Verduras Orgánicas, Productos Orgánicos, Productos Lácteos. Orígenes explícitos del caso: Valle del Maule y O'Higgins; restantes no informados. Stock crítico inicial 5 (decisión de fixture, no cifra del enunciado).
 
-El caso original describe un comercio de productos agrícolas en Chile. La adaptación del equipo usa un **catálogo ficticio interplanetario** para demostrar arquitectura, catálogo, seguridad, pedidos y gestión. El caso aclara que el **alcance debe ser validado por el docente**: en esta revisión NO existe evidencia de aprobación formal de la adaptación. Antes de entregar hay que documentar dicha validación o adecuar las entidades y datos al caso tradicional.
+RNF: sin secretos en Git; validación server-side, DTO, transacciones, idempotencia, logs sin datos sensibles, interfaces responsivas legibles. Precios CLP enteros y unidades enteras de venta; no fracciones de kg en este MVP. No cobrar ni simular pago. Revalidar antes de entregar.
 
-### Incluido en EP3
+Trazabilidad: IE3.1.1 RF01,06–10,12; IE3.2.1 RF06,07,11; IE3.2.2 RF04–11; IE3.3.1 RF01,02,07; IE3.3.2 RF03; IE3.3.3 RF02,06,07,09. La evidencia técnica de RF01–RF12 está registrada para el monolito en [evidencia-monolito](evidencia-monolito/README.md). RF13 queda pendiente de comprobación en AWS. [Validación previa al despliegue](VALIDACION_PREDEPLOY_EP3.md)
 
-React (catálogo, carrito, cuenta, historial, paneles por rol) ↔ REST con API versionada ↔ dos Spring Boot (Usuarios y Catálogo) ↔ MySQL relacional con dos esquemas.
+## Alcance, actores y restricciones
 
-### Fuera del alcance del MVP evaluable
+El sistema permite operar una tienda agrícola de demostración: visitante consulta y registra cuenta; cliente compra y consulta sus propios comprobantes; vendedor consulta productos y órdenes; administrador mantiene productos y cuentas. Las ventas son académicas, no hay cobro ni documento tributario. El panel de vendedor solo agrega vistas de lectura de información autorizada; no amplía sus permisos. El administrador no compra porque Pedidos restringe la operación al rol CLIENTE.
 
-Pagos reales, generación fiscal de boletas, reparto Galaxym, posición en vivo, mapa orbital operativo, sistemas de inventario del juego, reseñas, fidelización, entregas completas y despliegue público y endurecimiento de sesiones para producción. Los seis modelos visuales provisionales no acreditan indicadores de EP3.
+### Interfaces y entorno
 
-## 2. Perfiles y permisos
+React 19, Vite, Bootstrap 5; una aplicación Spring Boot/Java 21 con cinco módulos, REST versionada /api/v1 y Swagger; MySQL 8.4 con un esquema; proxy Vite en local, Nginx y TLS en EC2/RDS en destino. No incluir secretos, dependencias o bases de datos en el ZIP. El modo demo del Site y el catálogo fotográfico de laboratorio son independientes de la ejecución oficial.
 
-| Actor | Operaciones |
+### Criterios de verificación
+
+| Indicador | Prueba de aceptación que debe quedar registrada |
 |---|---|
-| Invitado | Explorar tienda, registrarse/iniciar sesión; carrito local sin crear pedido |
-| CLIENTE | Tienda, carrito, crear reserva con JWT, pedidos propios y detalle propio |
-| VENDEDOR | Consultar lista y detalle de productos; consultar órdenes pendientes y su detalle; sin compra/escritura |
-| ADMINISTRADOR | CRUD Productos, consulta de productos/órdenes y acceso general según el alcance implementado |
+| IE3.1.1 | Cinco módulos en una aplicación conectada a MySQL; pedido, stock, comprobante y persistencia al reiniciar |
+| IE3.2.1 | CRUD de productos y usuarios con Swagger, códigos HTTP y validación |
+| IE3.2.2 | Cliente real React → REST → servicio → SQL; respuesta visible; fallo y reintento |
+| IE3.3.1 | JWT firmado, roles, token vencido/inválido y rotación; 401/403 y aislamiento por propietario |
+| IE3.3.2 | Recarga, renovación, expiración y cierre; sin mostrar datos de otra cuenta |
+| IE3.3.3 | Tres perfiles, navegación directa y acciones no permitidas; servidor rechaza intento |
+| AWS (docente) | Arranque, un proceso Java, RDS privada, TLS, smoke y recorrido externo |
 
-La UI restringe rutas y acciones; **Spring Security verifica realmente JWT y rol**. El registro público asigna siempre CLIENTE.
-
-## 3. Requisitos funcionales (RFC) verificables
-
-| ID | Requisito y criterio de aceptación | Estado de código |
-|---|---|---|
-| RF-01 | Registro de cliente con nombre, RUT validado, dirección, email único y contraseña segura; no puede definir su rol | Implementado, pruebas de backend |
-| RF-02 | Inicio de sesión por credenciales; emitir JWT firmado con issuer, subject, rol y expiración | Implementado, pruebas de backend |
-| RF-03 | Recuperar sesión en recarga de la misma pestaña; impedir rutas privadas después de caducidad; permitir cerrar sesión | Implementado, pruebas Node; revisión navegador pendiente |
-| RF-04 | Consultar productos desde API, con datos reales de BD, filtros y detalle | Implementado, consulta de Vendedor por GET ID |
-| RF-05 | CLIENTE agrega/quita productos del carrito, ve total y limitaciones de stock | Implementado, tests Node |
-| RF-06 | CLIENTE crea pedido con destino y cantidades; servidor valida inventario e idempotencia, reserva stock de manera atómica y genera estado PENDIENTE | Implementado, tests MockMvc/H2 |
-| RF-07 | CLIENTE consulta sus pedidos y detalle, sin conocer órdenes de otros clientes | Implementado, autorización server-side reforzada |
-| RF-08 | VENDEDOR ve exclusivamente consultas de productos y órdenes, sin mutaciones | Implementado, pruebas de política de rutas; E2E pendiente |
-| RF-09 | ADMINISTRADOR crea, actualiza y elimina productos; DELETE con historial devuelve 409 | Implementado, MockMvc/H2 y UI React |
-| RF-10 | Documentar endpoints con Swagger/OpenAPI y comunicar frontend/backend por REST | Configurado; prueba visual y E2E pendiente |
-| RF-11 | Mantener persistencia real en MySQL tras reiniciar servicios | **Pendiente de validar** (postergado expresamente al corte final) |
-| RF-12 | Renovar JWT mediante credencial opaca de un solo uso, rotación y revocación | **Implementado en código**, pruebas H2/Node; MySQL real y endurecimiento de producción pendientes |
-
-## 4. Requisitos no funcionales
-
-| ID | Requisito | Medio de verificación |
-|---|---|---|
-| RNF-01 | Contraseñas solo con hash BCrypt; no exponer secretos en React/repositorio | Revisión de entidades, DTO, BCrypt y CI |
-| RNF-02 | API por prefijo /api/v1 y errores HTTP consistentes | Tests MockMvc / Swagger |
-| RNF-03 | No permitir pedidos de otros clientes ni CRUD sin ADMINISTRADOR | Tests 401/403, rol y propiedad |
-| RNF-04 | Operación de pedidos transaccional e idempotente bajo concurrencia | Tests de H2 y pendiente MySQL |
-| RNF-05 | Layout responsive y estados de loading/error sin falsificar datos | Build + revisión de navegador pendiente |
-| RNF-06 | Configuración local reproducible sin credenciales subidas a GitHub | compose.yaml, .env.example y manual |
-
-## 5. Diseño y datos
-
-Véase docs/BD_MODELO_EP3.md: esquema Usuarios, esquema Catálogo, entidad Producto, Pedido y LineaPedido, vínculo lógico por clienteId, snapshot de líneas e índices únicos.
-
-El sistema opera con precio expresado en **GalatiCoins ficticios**. No hay pagos reales. La interfaz no debe afirmar que el pedido se entregó.
-
-## 6. Casos de aceptación para el último corte
-
-1. Arrancar MySQL y ambos Spring con la misma firma JWT; registro y login de CLIENTE; consultar catálogo; crear pedido y verificar reserva.
-2. Registrar producto en panel ADMIN; consultar GET; modificarlo; eliminar uno sin pedidos y rechazar eliminación de otro con pedido histórico.
-3. Entrar como VENDEDOR, consultar detalles de productos y órdenes; comprobar ausencia de acciones administrativas.
-4. Entrar como CLIENTE B, intentar GET de pedido CLIENTE A y recibir 403.
-5. Recargar React manteniendo sesión; expirar/logout; verificar que las rutas protegidas desaparecen.
-6. Reiniciar Spring y comprobar persistencia MySQL; guardar evidencia de Swagger y SQL.
-
-## 7. Trazabilidad a rúbrica
-
-- IE3.1.1: RNF-04, RNF-06, RF-06, RF-11 y modelo de BD.
-- IE3.2.1: RF-04, RF-09 y RF-10 (CRUD + Swagger).
-- IE3.2.2: RF-01, RF-04 a RF-07 y RF-10 (REST integrado).
-- IE3.3.1: RF-02, RNF-01 y RNF-03 (JWT/roles).
-- IE3.3.2: RF-03 y RF-12 (persistencia/renovación).
-- IE3.3.3: RF-07 a RF-09 (restricciones por rol).
-
-**Deuda documental:** aprobación del alcance adaptado por docente, autoría/equipo, fecha de entrega, captura de pruebas reales y cierre de RF-11/RF-12.
+Fuentes de aceptación: [rúbrica y checklist](ENTREGA_EP3_CHECKLIST.md), [contratos](CONTRATOS_API.md), [modelo](BD_MODELO_EP3.md) y [registro de pruebas](VALIDACION_PREDEPLOY_EP3.md). El PASS de laboratorio no certifica AWS; el alcance acumulativo, el formato final de entrega y la alternativa de tests deben confirmarse con el docente antes de dar la ERS por aprobada.

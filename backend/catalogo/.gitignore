@@ -1,7 +1,0 @@
-target/
-.env
-*.log
-.idea/
-.project
-.classpath
-.settings/

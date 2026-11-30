@@ -1,19 +1,28 @@
-import { Link } from 'react-router-dom'
-import ProductGrid from '../components/ProductGrid.jsx'
+import {useState} from 'react'
+import {Link} from 'react-router-dom'
+import ProductCard from '../components/ProductCard.jsx'
+import ProductRail from '../components/ui/ProductRail.jsx'
+import AsyncState from '../components/ui/AsyncState.jsx'
+import {CATEGORIES,homeCollections} from '../lib/catalog.js'
+import {catalogPath} from '../lib/store-navigation.js'
 
-export default function Inicio({ products, loading, error, add, retry }) {
-  return <>
-    <section className="hero">
-      <div className="hero-copy">
-        <span className="eyebrow">✳ Entregas más allá de la atmósfera</span>
-        <h1>Verduras de otro <em>mundo.</em></h1>
-        <p>Un pequeño mercado entre planetas. Descubre los cultivos de Bruma, los oasis de Árido y las rarezas del Yermo.</p>
-        <Link className="button button-primary" to="/productos">Explorar catálogo</Link>
-      </div>
-      <div className="hero-scene" aria-hidden="true"><span className="planet planet-main" /><span className="planet planet-small" /><span className="scene-leaf">🌱</span></div>
-    </section>
-    <section className="section-title"><div><span className="eyebrow">Catálogo conectado</span><h2>Productos del sistema</h2></div><Link to="/productos" className="text-link">Ver todos →</Link></section>
-    <ProductGrid products={products.slice(0, 3)} loading={loading} error={error} add={add} retry={retry} />
-    <aside className="info-strip"><span>🛰️</span><p>Este es un comercio ficticio integrado con Galaxym. El catálogo se consulta a una API Spring Boot; las misiones y entregas todavía están en desarrollo.</p></aside>
-  </>
+import {CategoryArt} from '../components/ui/BrandArt.jsx'
+export default function Inicio({products,loading,error,add,changeQuantity,retry,cart=[]}) {
+ const [imageFailed,setImageFailed]=useState(false)
+ const collections=homeCollections(products)
+ function card(product,variant) {
+   return <ProductCard key={product.id} product={product} add={add} changeQuantity={changeQuantity} quantity={cart.find(item=>item.id===product.id)?.cantidad||0} variant={variant}/>
+ }
+ return <>
+  <section className="market-hero">
+    <div><h1>Productos frescos para tu hogar</h1><p>Frutas, verduras y alimentos del campo.</p><Link className="button button-primary" to="/productos">Ver catálogo</Link></div>
+    <div className="market-hero-photo">{!imageFailed&&<img src="/img/huerto.webp" alt="Huerto y productos agrícolas" decoding="async" fetchPriority="high" onError={()=>setImageFailed(true)}/>}</div>
+  </section>
+  <section className="market-section"><h2>Compra por categoría</h2><div className="category-tiles">{CATEGORIES.map(category=><Link key={category} to={catalogPath('',category)} className="category-tile"><CategoryArt category={category}/><strong>{category}</strong></Link>)}</div></section>
+  {(loading||error||!collections.length)?<section className="market-section"><h2>Productos disponibles</h2><AsyncState loading={loading} error={error} empty={!collections.length} onRetry={retry} emptyText="No hay productos con existencias disponibles."/><Link className="text-link" to="/productos">Ver catálogo completo</Link></section>:collections.map(({category,products:items},index)=><section className="market-section home-collection" key={category||'sin-categoria'} aria-labelledby={'collection-'+index}>
+    <ProductRail label={category||'Otros productos'} headingId={'collection-'+index} allHref={category?catalogPath('',category):'/productos'} variant={index===0?'featured':index%2===0?'compact':'standard'}>
+      {items.map(p=>card(p,'visual'))}
+    </ProductRail>
+  </section>)}
+ </>
 }

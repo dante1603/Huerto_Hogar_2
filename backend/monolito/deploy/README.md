@@ -1,0 +1,5 @@
+# Plantillas de despliegue AWS — monolito modular
+
+Main es la arquitectura de entrega. La guía operativa canónica en el repositorio es [docs/DESPLIEGUE_AWS_EP3.md](../../../docs/DESPLIEGUE_AWS_EP3.md). En un release empaquetado, consultar esa guía en GitHub (no forma parte de este directorio). Usar una EC2, un servicio systemd, un esquema RDS nuevo y cuenta limitada. El snippet debe instalarse como `/etc/nginx/snippets/huertohogar-monolito-proxy.conf`. No publicar 8080/3306, Swagger ni credenciales. No usar lab-seed o demo en AWS. Bootstrap offline solo en una base vacía y autorizada. Verificar SHA/checksums del release y ejecutar nginx -t, systemd-analyze verify, HTTPS y smoke real antes de declarar despliegue correcto. Conservar release anterior y configuración para rollback.
+
+La sintaxis de Nginx y la unidad systemd, así como rutas proxy y TLS con upstream sintético, fueron verificadas localmente sobre las plantillas de af98d85. Esto no demuestra ejecución de systemd con el JAR, conexión RDS ni AWS.

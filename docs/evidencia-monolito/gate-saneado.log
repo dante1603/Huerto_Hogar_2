@@ -1,0 +1,231 @@
+SHA 5304be02a91bd8f5bedb5e6d86b0ea8bfea7397f
+PASS estático: 71 clases Java principales, 7 entidades, 1 app, 1 política, rutas y dependencias locales
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.990 s -- in cl.huertohogar.MonolitoFlowTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.441 s -- in cl.huertohogar.usuarios.AdminUsuarioFlowTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.075 s -- in cl.huertohogar.usuarios.AuthFlowTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in cl.huertohogar.usuarios.RutChilenoTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+> huertohogar-tienda@0.1.0 test
+# tests 57
+# pass 57
+# fail 0
+# skipped 0
+
+> huertohogar-tienda@0.1.0 check:assets
+Formatos correctos: 51 ; bytes totales: 5429154
+
+> huertohogar-tienda@0.1.0 test:dom
+
+> node qa/run-dom.mjs
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+
+> huertohogar-tienda@0.1.0 test:dom:demo
+
+> node qa/run-dom.mjs --demo
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+
+> huertohogar-tienda@0.1.0 test:dom
+
+> node qa/run-dom.mjs --mobile
+Viewport móvil efectivo: 390 CSS px
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+
+> huertohogar-tienda@0.1.0 test:dom:demo
+
+> node qa/run-dom.mjs --demo --mobile
+Viewport móvil efectivo: 390 CSS px
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+
+> huertohogar-tienda@0.1.0 build
+vite v7.3.8 building client environment for production...
+✓ 95 modules transformed.
+✓ built in 1.40s
+PASS catálogo 320px light
+PASS catálogo 320px dark
+PASS catálogo 360px light
+PASS catálogo 360px dark
+PASS catálogo 390px light
+PASS catálogo 390px dark
+PASS catálogo 768px light
+PASS catálogo 768px dark
+PASS catálogo 1280px light
+PASS catálogo 1280px dark
+PASS catálogo 1440px light
+PASS catálogo 1440px dark
+PASS registro público móvil: 201 y rol CLIENTE
+PASS cliente: búsqueda, detalle, carrito de invitado, login, pedido, boleta, recarga, guarda y logout
+PASS vendedor: login, menú móvil, inventario, pedidos y guardas
+PASS administrador: login, alta/edición/baja de producto, persistencia, CRUD y login denegado tras baja de usuario
+PASS Chromium: recorridos y layouts, sin excepciones JavaScript
+PASS JWT, roles, refresh rotativo, logout y rutas internas
+PASS registro y CRUD usuarios, revocación inmediata
+PASS CRUD catálogo, rollback después del descuento, carreras, idempotencia y reposición
+PASS boleta, detalle, aislamiento y reintentos
+PASS persistencia tras reiniciar la JVM con MySQL
+PASS HTTP sin JWT: 18 operaciones protegidas devuelven 401
+PASS OpenAPI: 24 operaciones, rutas y 18 requisitos JWT
+PASS bootstrap offline único, administrador real y siete productos
+./COMMIT: OK
+./app.jar: OK
+./deploy/README.md: OK
+./deploy/app.env.example: OK
+./deploy/huertohogar-monolito.service: OK
+./deploy/nginx.conf: OK
+./deploy/proxy-headers.conf: OK
+./frontend/assets/index-4FOH_QQ2.js: OK
+./frontend/assets/index-Cv8kPwgN.css: OK
+./frontend/img/espinaca.jpg: OK
+./frontend/img/huerto.webp: OK
+./frontend/img/lab-FR101.webp: OK
+./frontend/img/lab-FR102.webp: OK
+./frontend/img/lab-FR103.webp: OK
+./frontend/img/lab-FR104.webp: OK
+./frontend/img/lab-FR105.webp: OK
+./frontend/img/lab-FR106.webp: OK
+./frontend/img/lab-FR107.webp: OK
+./frontend/img/lab-FR108.webp: OK
+./frontend/img/lab-FR109.webp: OK
+./frontend/img/lab-FR110.webp: OK
+./frontend/img/lab-PL101.webp: OK
+./frontend/img/lab-PL102.webp: OK
+./frontend/img/lab-PL103.webp: OK
+./frontend/img/lab-PL104.webp: OK
+./frontend/img/lab-PL105.webp: OK
+./frontend/img/lab-PL106.webp: OK
+./frontend/img/lab-PL107.webp: OK
+./frontend/img/lab-PL108.webp: OK
+./frontend/img/lab-PL109.webp: OK
+./frontend/img/lab-PL110.webp: OK
+./frontend/img/lab-PO101.webp: OK
+./frontend/img/lab-PO102.webp: OK
+./frontend/img/lab-PO103.webp: OK
+./frontend/img/lab-PO104.webp: OK
+./frontend/img/lab-PO105.webp: OK
+./frontend/img/lab-PO106.webp: OK
+./frontend/img/lab-PO107.webp: OK
+./frontend/img/lab-PO108.webp: OK
+./frontend/img/lab-PO109.webp: OK
+./frontend/img/lab-PO110.webp: OK
+./frontend/img/lab-VR101.webp: OK
+./frontend/img/lab-VR102.webp: OK
+./frontend/img/lab-VR103.webp: OK
+./frontend/img/lab-VR104.webp: OK
+./frontend/img/lab-VR105.webp: OK
+./frontend/img/lab-VR106.webp: OK
+./frontend/img/lab-VR107.webp: OK
+./frontend/img/lab-VR108.webp: OK
+./frontend/img/lab-VR109.webp: OK
+./frontend/img/lab-VR110.webp: OK
+./frontend/img/leche.webp: OK
+./frontend/img/logo.png: OK
+./frontend/img/manzana.jpg: OK
+./frontend/img/miel.jpg: OK
+./frontend/img/naranja.jpg: OK
+./frontend/img/pimiento.avif: OK
+./frontend/img/platano.jpg: OK
+./frontend/img/quinua.jpg: OK
+./frontend/img/zanahoria.jpg: OK
+./frontend/index.html: OK
+./frontend/licenses/bootstrap-icons.txt: OK
+./frontend/licenses/catalog-lab.html: OK
+./frontend/licenses/catalog-lab.json: OK
+PASS laboratorio monolítico; AWS y revisión final de entrega pendientes.
+Gate exit=0

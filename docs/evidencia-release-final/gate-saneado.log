@@ -1,0 +1,149 @@
+Comando: bash backend/monolito/qa/gate.sh
+Checkout limpio, HEAD y origin/main: 0d921bee1953cc0845a98c9ccb2884ad78da25a7
+Extracto de las líneas de resultado. Los cuerpos de peticiones, respuestas y logs de aplicación se omiten.
+
+Docker Compose version v2.40.3
+PASS estático: 71 clases Java principales, 7 entidades, 1 app, 1 política, rutas y dependencias locales
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.958 s -- in cl.huertohogar.usuarios.AuthFlowTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.253 s -- in cl.huertohogar.usuarios.AdminUsuarioFlowTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in cl.huertohogar.usuarios.RutChilenoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.437 s -- in cl.huertohogar.MonolitoFlowTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+# tests 57
+# pass 57
+# fail 0
+# skipped 0
+Formatos correctos: 51 ; bytes totales: 5429154
+> node qa/run-dom.mjs
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+> node qa/run-dom.mjs --demo
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+> node qa/run-dom.mjs --mobile
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+> node qa/run-dom.mjs --demo --mobile
+PASS preferencias: opciones visibles, tema, texto, movimiento y persistencia
+PASS carrito: miniatura sin marco y recorte consistente
+PASS acceso: selector exclusivo de demo, rellena sin autenticar y respeta registro
+PASS carrito: fallo de persistencia conserva memoria y permite reintentar
+PASS carrito: diferencia del importe registrado queda explícita
+PASS inventario: actualizar invalida detalle y respuesta tardía
+PASS catálogo: volver desde detalle recupera foco sin perder filtros
+PASS detalle: fotografía sin marco y acciones coherentes con stock y rol
+PASS administración: navegar fuera del borrador requiere autorización
+PASS tarjeta: al llegar al límite mantiene acción visible pero inactiva
+PASS administración: cancelar protege un borrador y permite descartarlo
+PASS portada: colecciones reales, tarjetas visuales sin duplicados y controles accesibles
+PASS tarjeta: detalle navegable, añadir y agotado
+PASS tarjeta: selector sincronizado, límite, quitar última unidad y permisos
+PASS cabecera: búsqueda disponible y carrito visible fuera del menú
+PASS carrito: modificar cantidades con controles visibles y continuar a login
+PASS cuenta activa: identidad y acciones según rol
+PASS cuenta: una acción principal y registro contextual
+PASS administrador: crear y editar solo abre formulario a demanda
+PASS administrador: cuenta propia e inactiva no ofrecen desactivar
+PASS vendedor: menú y URL directa de administración bloqueados
+PASS recuperar compra con stock agotado conserva UUID y dirección
+PASS cotización nueva impide confirmar un precio que cambió
+PASS comprobante completo no ofrece una actualización redundante
+PASS boleta tardía del pedido A nunca aparece en pedido B
+✓ built in 1.52s
+PASS catálogo 320px light
+PASS catálogo 320px dark
+PASS catálogo 360px light
+PASS catálogo 360px dark
+PASS catálogo 390px light
+PASS catálogo 390px dark
+PASS catálogo 768px light
+PASS catálogo 768px dark
+PASS catálogo 1280px light
+PASS catálogo 1280px dark
+PASS catálogo 1440px light
+PASS catálogo 1440px dark
+PASS registro público móvil: 201 y rol CLIENTE
+PASS cliente: búsqueda, detalle, carrito de invitado, login, pedido, boleta, recarga, guarda y logout
+PASS vendedor: login, menú móvil, inventario, pedidos y guardas
+PASS administrador: login, alta/edición/baja de producto, persistencia, CRUD y login denegado tras baja de usuario
+PASS Chromium: recorridos y layouts, sin excepciones JavaScript
+PASS JWT, roles, refresh rotativo, logout y rutas internas
+PASS registro y CRUD usuarios, revocación inmediata
+PASS CRUD catálogo, rollback después del descuento, carreras, idempotencia y reposición
+PASS boleta, detalle, aislamiento y reintentos
+PASS persistencia tras reiniciar la JVM con MySQL
+PASS HTTP sin JWT: 18 operaciones protegidas devuelven 401
+PASS OpenAPI: 24 operaciones, rutas y 18 requisitos JWT
+PASS bootstrap offline único, administrador real y siete productos
+PASS laboratorio monolítico; AWS y revisión final de entrega pendientes.
+Gate exit=0

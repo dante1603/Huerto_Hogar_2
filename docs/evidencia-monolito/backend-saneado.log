@@ -1,0 +1,22 @@
+Arranque con semilla de laboratorio
+Database version: 8.4.13
+Default catalog/schema: huertohogar_monolito/undefined
+2026-11-28T12:57:13.271Z  INFO 7627 --- [huertohogar-monolito] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+
+Reinicio y verificación del bootstrap
+Database version: 8.4.13
+Default catalog/schema: huertohogar_monolito/undefined
+2026-11-28T12:57:38.561Z  INFO 8314 --- [huertohogar-monolito] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+Database version: 8.4.13
+Default catalog/schema: huertohogar_monolito/undefined
+2026-11-28T12:58:29.076Z  INFO 9147 --- [huertohogar-monolito-bootstrap-check] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+
+Inicialización offline
+Database version: 8.4.13
+Default catalog/schema: huertohogar_monolito/undefined
+Bootstrap inicial completado (sin credenciales en salida)
+
+Repetición sobre la base inicializada
+Database version: 8.4.13
+Default catalog/schema: huertohogar_monolito/undefined
+java.lang.IllegalStateException: Inicialización solo permitida en base vacía

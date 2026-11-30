@@ -1,32 +1,28 @@
-import { useCallback, useEffect, useState } from 'react'
-import { fetchProductos } from '../lib/api.js'
+import {useCallback,useEffect,useRef,useState} from 'react'
+import {fetchProductos} from '../lib/client.js'
 
 export function useCatalogo() {
-  const [products, setProducts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  const reload = useCallback(async (signal) => {
-    setLoading(true)
-    setError('')
+  const [products,setProducts]=useState([])
+  const [loading,setLoading]=useState(true)
+  const [error,setError]=useState('')
+  const controller=useRef(null)
+  const reload=useCallback(async()=>{
+    controller.current?.abort()
+    const next=new AbortController()
+    controller.current=next
+    setLoading(true);setError('')
     try {
-      const data = await fetchProductos({ signal })
-      if (signal?.aborted) return
+      const data=await fetchProductos({signal:next.signal})
+      if(next.signal.aborted)return null
       setProducts(data)
-    } catch (err) {
-      if (signal?.aborted || err?.name === 'AbortError') return
-      setError(err.message || 'No se pudo cargar el catálogo.')
-      setProducts([])
+      return data
+    } catch(err) {
+      if(!next.signal.aborted)setError(err.message||'No se pudo cargar el catálogo.')
+      return null
     } finally {
-      if (!signal?.aborted) setLoading(false)
+      if(!next.signal.aborted)setLoading(false)
     }
-  }, [])
-
-  useEffect(() => {
-    const controller = new AbortController()
-    reload(controller.signal)
-    return () => controller.abort()
-  }, [reload])
-
-  return { products, loading, error, reload }
+  },[])
+  useEffect(()=>{reload();return()=>controller.current?.abort()},[reload])
+  return {products,loading,error,reload}
 }

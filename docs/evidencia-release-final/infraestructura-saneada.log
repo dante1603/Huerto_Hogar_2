@@ -1,0 +1,37 @@
+Comprobaciones de laboratorio sobre las plantillas y el JAR del release 0d921bee.
+
+MySQL 8.4.13 real, publicado solo en 127.0.0.1:13307
+Spring Boot 8080 en escucha solo en 127.0.0.1
+nginx 1.30.8
+nginx -t: sintaxis correcta y configuración válida
+TLS: certificado local y nombre huerto.test verificados por curl
+
+200 /
+200 /productos/1
+200 /assets/index-4FOH_QQ2.js
+200 /api/v1/productos (siete productos)
+401 /api/v1/pedidos/mios (anónimo)
+401 /usuarios-api/api/v1/admin/usuarios (anónimo)
+200 /usuarios-api/api/v1/auth/login (cliente)
+200 /api/v1/pedidos/mios (cliente)
+403 /usuarios-api/api/v1/admin/usuarios (cliente)
+200 /usuarios-api/api/v1/auth/login (administrador)
+200 /usuarios-api/api/v1/admin/usuarios (administrador)
+404 /v3/api-docs
+404 /v3/api-docs/swagger-config
+404 /swagger-ui
+404 /swagger-ui.html
+404 /swagger-ui/index.html
+404 /api/v1/interno/identidad
+404 /api/v1/unknown
+404 /usuarios-api/api/v1/unknown
+404 /api/v1/auth/login
+404 /assets/missing.js
+308 HTTP a HTTPS (ruta y query conservadas)
+200 desafío HTTP ACME
+23 comprobaciones HTTP/HTTPS aprobadas.
+
+systemd-analyze verify en sandbox: salida 1, /run/systemd de solo lectura.
+systemd 257 (257.13-1~deb13u1) en contenedor Debian:
+systemd-analyze verify --man=no --generators=no --recursive-errors=no
+Unidad exacta, binario de sustitución en /usr/bin/java, salida 0.
